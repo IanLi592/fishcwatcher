@@ -24,8 +24,6 @@ fishcwatcher/
 │   ├── check_status.sh              # Linux状态检查
 │   ├── install_service.sh           # Linux服务安装
 │   └── fishc-monitor.service        # systemd服务文件
-├── logs/                    # 日志文件目录
-│   └── fishc_monitor.log   # 运行日志
 ├── data/                    # 数据文件目录
 │   ├── monitor_state.json  # 监控状态数据
 │   └── page_content.html   # 页面内容缓存
