@@ -12,8 +12,8 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 cd "$PROJECT_DIR"
 
 # 定义PID文件和日志文件
-PID_FILE="$SCRIPT_DIR/fishc_monitor.pid"
-LOG_FILE="$SCRIPT_DIR/fishc_monitor.log"
+PID_FILE="$PROJECT_DIR/fishc_monitor.pid"
+LOG_FILE="$PROJECT_DIR/logs/fishc_monitor.log"
 
 echo "=== 鱼C论坛闪拍监控 - 后台运行 ==="
 echo "工作目录: $PROJECT_DIR"

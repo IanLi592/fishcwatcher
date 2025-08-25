@@ -8,10 +8,11 @@ set -e  # 遇到错误立即退出
 
 # 获取脚本所在目录
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+cd "$PROJECT_DIR"
 
 # 定义PID文件
-PID_FILE="$SCRIPT_DIR/fishc_monitor.pid"
+PID_FILE="$PROJECT_DIR/fishc_monitor.pid"
 
 echo "=== 鱼C论坛闪拍监控 - 停止程序 ==="
 echo "停止时间: $(date '+%Y-%m-%d %H:%M:%S')"

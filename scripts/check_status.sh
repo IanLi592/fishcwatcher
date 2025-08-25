@@ -9,10 +9,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 # 定义文件路径
-PID_FILE="$SCRIPT_DIR/fishc_monitor.pid"
-LOG_FILE="$SCRIPT_DIR/fishc_monitor.log"
-STATE_FILE="$SCRIPT_DIR/monitor_state.json"
-CONFIG_FILE="$SCRIPT_DIR/config.json"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+PID_FILE="$PROJECT_DIR/fishc_monitor.pid"
+LOG_FILE="$PROJECT_DIR/logs/fishc_monitor.log"
+STATE_FILE="$PROJECT_DIR/data/monitor_state.json"
+CONFIG_FILE="$PROJECT_DIR/config/config.json"
 
 echo "=== 鱼C论坛闪拍监控 - 状态检查 ==="
 echo "检查时间: $(date '+%Y-%m-%d %H:%M:%S')"

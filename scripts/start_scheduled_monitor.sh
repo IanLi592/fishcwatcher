@@ -8,7 +8,8 @@ set -e  # 遇到错误立即退出
 
 # 获取脚本所在目录
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+cd "$PROJECT_DIR"
 
 echo "=== 鱼C论坛闪拍监控 - 定时调度模式 ==="
 echo "工作目录: $SCRIPT_DIR"
