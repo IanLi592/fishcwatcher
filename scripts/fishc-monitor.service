@@ -1,0 +1,45 @@
+[Unit]
+Description=鱼C论坛闪拍监控服务
+Documentation=https://github.com/your-repo/fishc-watcher
+After=network.target
+Wants=network.target
+
+[Service]
+# 服务类型
+Type=simple
+Restart=always
+RestartSec=10
+
+# 用户和组（请根据实际情况修改）
+User=fishc
+Group=fishc
+
+# 工作目录（请修改为实际路径）
+WorkingDirectory=/home/fishc/fishcwatcher
+
+# 执行命令
+ExecStart=/usr/bin/python3 /home/fishc/fishcwatcher/fishc_monitor.py
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStop=/bin/kill -TERM $MAINPID
+
+# 环境变量
+Environment=PYTHONPATH=/home/fishc/fishcwatcher
+Environment=PYTHONUNBUFFERED=1
+
+# 标准输出和错误输出
+StandardOutput=append:/home/fishc/fishcwatcher/fishc_monitor.log
+StandardError=append:/home/fishc/fishcwatcher/fishc_monitor.log
+
+# 安全设置
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/home/fishc/fishcwatcher
+
+# 资源限制
+LimitNOFILE=65536
+LimitNPROC=4096
+
+[Install]
+WantedBy=multi-user.target
