@@ -48,6 +48,9 @@ fi
 
 echo "🚀 启动后台监控程序..."
 
+# 确保logs目录存在
+mkdir -p "$(dirname "$LOG_FILE")"
+
 # 启动后台进程
 nohup python3 fishc_monitor.py > "$LOG_FILE" 2>&1 &
 PID=$!

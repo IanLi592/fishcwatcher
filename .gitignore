@@ -1,4 +1,5 @@
 .venv
-logs
+logs/*.log
+logs/*.txt
 .idea
 __pycache__
